@@ -4,8 +4,8 @@ const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Contr
 async function handleApiInternal(request,env){
   if(new URL(request.url).pathname!=='/api/expenses')return json({error:'找不到此功能。'},404);
   if(request.method==='GET'){
-    const {results}=await env.DB.prepare('SELECT id,title,cents,payer,mode,participants,currency,settled,created_at AS createdAt FROM expenses WHERE deleted_at IS NULL ORDER BY id DESC').all();
-    return json(results.map(r=>({...r,participants:JSON.parse(r.participants)})));
+    const {results}=await env.DB.prepare('SELECT id,title,cents,payer,mode,participants,currency,settled,repayments,created_at AS createdAt FROM expenses WHERE deleted_at IS NULL ORDER BY id DESC').all();
+    return json(results.map(r=>({...r,participants:JSON.parse(r.participants),repayments:JSON.parse(r.repayments)})));
   }
   if(!['POST','DELETE','PATCH'].includes(request.method))return json({error:'不支援此操作。'},405);
   const origin=request.headers.get('Origin');
@@ -14,9 +14,13 @@ async function handleApiInternal(request,env){
   let body;try{body=await request.json();}catch{return json({error:'資料格式不正確。'},400);}
   if(!body||typeof body!=='object')return json({error:'資料格式不正確。'},400);
   if(request.method==='PATCH'){
-    if(!Number.isSafeInteger(body.id)||body.id<=0||typeof body.settled!=='boolean')return json({error:'狀態不正確。'},400);
-    const result=await env.DB.prepare('UPDATE expenses SET settled = ? WHERE id = ? AND deleted_at IS NULL').bind(body.settled?1:0,body.id).run();
-    if(!result.meta.changes)return json({error:'帳目不存在。'},404);
+    if(!Number.isSafeInteger(body.id)||body.id<=0||!names.includes(body.member)||typeof body.paid!=='boolean')return json({error:'狀態不正確。'},400);
+    const row=await env.DB.prepare('SELECT participants,payer,settled FROM expenses WHERE id = ? AND deleted_at IS NULL').bind(body.id).first();
+    if(!row)return json({error:'帳目不存在。'},404);
+    const participants=JSON.parse(row.participants);
+    if(!participants.includes(body.member)||body.member===row.payer)return json({error:'分攤成員不正確。'},400);
+    const legacy=JSON.stringify(Object.fromEntries(participants.filter(n=>n!==row.payer).map(n=>[n,1])));
+    await env.DB.prepare('UPDATE expenses SET repayments = json_set(CASE WHEN settled = 1 THEN ? ELSE repayments END, ?, ?), settled = 0 WHERE id = ? AND deleted_at IS NULL').bind(legacy,'$."'+body.member+'"',body.paid?1:0,body.id).run();
     return json({ok:true});
   }
   if(request.method==='DELETE'){
