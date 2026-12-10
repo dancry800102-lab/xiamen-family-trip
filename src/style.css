@@ -9,3 +9,5 @@
 .settled-check{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#315b4b}.settled-check input{accent-color:#315b4b}
 
 .expense-row{flex-wrap:wrap}.repayments{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;order:3}.repayments>b,.repayments>small{flex-basis:100%}.repayments label{background:#eaf0e9;padding:8px 10px}.repayments small{color:#65766e}
+
+.tickets-section{padding:80px 0}.flight-ticket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.flight-ticket{background:#fffcf6;border:1px solid var(--line);padding:22px}.flight-ticket h3{font-size:22px;margin:0 0 18px}.flight-ticket p{font:14px/1.8 Arial,sans-serif;overflow-wrap:anywhere;margin:8px 0}.flight-ticket b{display:block;color:#65766e;font-size:12px}@media(max-width:800px){.flight-ticket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.flight-ticket-grid{grid-template-columns:1fr}}
