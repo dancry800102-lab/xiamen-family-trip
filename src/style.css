@@ -11,3 +11,6 @@
 .expense-row{flex-wrap:wrap}.repayments{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;order:3}.repayments>b,.repayments>small{flex-basis:100%}.repayments label{background:#eaf0e9;padding:8px 10px}.repayments small{color:#65766e}
 
 .tickets-section{padding:80px 0}.flight-ticket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.flight-ticket{background:#fffcf6;border:1px solid var(--line);padding:22px}.flight-ticket h3{font-size:22px;margin:0 0 18px}.flight-ticket p{font:14px/1.8 Arial,sans-serif;overflow-wrap:anywhere;margin:8px 0}.flight-ticket b{display:block;color:#65766e;font-size:12px}@media(max-width:800px){.flight-ticket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.flight-ticket-grid{grid-template-columns:1fr}}
+
+/* 明細標題：在手機上以整行底色區分每一筆支出 */
+.expense-row .expense-heading{flex-basis:100%;min-width:0}.expense-title{display:block;background:#d7e7de;color:#183f43;border-left:4px solid #315b4b;padding:12px 14px;font-size:16px;line-height:1.55;overflow-wrap:anywhere}.expense-heading small{padding:0 2px}@media(max-width:480px){.expense-title{font-size:16px;padding:12px}}
