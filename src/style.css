@@ -14,3 +14,5 @@
 
 /* 明細標題：在手機上以整行底色區分每一筆支出 */
 .expense-row .expense-heading{flex-basis:100%;min-width:0}.expense-title{display:block;background:#d7e7de;color:#183f43;border-left:4px solid #315b4b;padding:12px 14px;font-size:16px;line-height:1.55;overflow-wrap:anywhere}.expense-heading small{padding:0 2px}@media(max-width:480px){.expense-title{font-size:16px;padding:12px}}
+
+.cancel-edit{width:100%;margin-top:10px;padding:13px;border:1px solid #315b4b;background:transparent;color:#183f43}.history-detail{flex-basis:100%;order:4;background:#f3f0e8;padding:14px;overflow-wrap:anywhere;font-size:13px;line-height:1.6}.history-record+.history-record{border-top:1px solid #d4d9ce;margin-top:12px;padding-top:12px}.history-record p{margin:6px 0}.expense-row button{white-space:nowrap}

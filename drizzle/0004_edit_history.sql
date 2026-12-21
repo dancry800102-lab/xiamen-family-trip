@@ -1,0 +1,5 @@
+ALTER TABLE expenses ADD COLUMN revision INTEGER NOT NULL DEFAULT 0;
+--> statement-breakpoint
+CREATE TABLE expense_history (id INTEGER PRIMARY KEY AUTOINCREMENT, expense_id INTEGER NOT NULL, old_data TEXT NOT NULL, new_data TEXT NOT NULL, changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+--> statement-breakpoint
+CREATE TRIGGER expense_update_history AFTER UPDATE ON expenses WHEN OLD.title IS NOT NEW.title OR OLD.cents IS NOT NEW.cents OR OLD.currency IS NOT NEW.currency OR OLD.payer IS NOT NEW.payer OR OLD.mode IS NOT NEW.mode OR OLD.participants IS NOT NEW.participants OR OLD.repayments IS NOT NEW.repayments OR OLD.settled IS NOT NEW.settled BEGIN INSERT INTO expense_history(expense_id,old_data,new_data) VALUES (OLD.id,json_object('title',OLD.title,'cents',OLD.cents,'currency',OLD.currency,'payer',OLD.payer,'mode',OLD.mode,'participants',json(OLD.participants),'repayments',json(OLD.repayments),'settled',OLD.settled),json_object('title',NEW.title,'cents',NEW.cents,'currency',NEW.currency,'payer',NEW.payer,'mode',NEW.mode,'participants',json(NEW.participants),'repayments',json(NEW.repayments),'settled',NEW.settled)); END;
