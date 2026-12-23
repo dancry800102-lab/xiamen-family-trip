@@ -18,7 +18,7 @@ section.innerHTML=`<div class="heading"><div><p class="eyebrow dark">04 / SHARED
 <div class="balances"><h3>成員結算</h3><p>正數為應收，負數為應付；已還款的分攤不列入結算。</p><div id="balances"></div><small>金額計算至分；無法整除的尾差依名單順序分配，確保總額一致。</small></div></div>
 <div class="history"><h3>支出明細</h3><div id="history">正在讀取帳目…</div></div>`;
 document.querySelector('main').append(section);
-if(location.hash==='#ledger')requestAnimationFrame(()=>section.scrollIntoView());
+window.showMainTab(location.hash.slice(1),{scroll:location.hash==='#ledger'});
 const form=section.querySelector('form');const formError=section.querySelector('#form-error');const sync=section.querySelector('#sync');
 let expenses=[],loaded=false,loading=false,saving=false,pending=null,loadToken=0,editing=null;
 const selected=()=>form.elements.mode.value==='all'?members.map(m=>m.name):form.elements.mode.value==='adults'?members.filter(m=>!m.age).map(m=>m.name):Array.from(form.querySelectorAll('[name=participant]:checked'),e=>e.value);

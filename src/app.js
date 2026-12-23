@@ -1,3 +1,17 @@
+const mainTabs=Array.from(document.querySelectorAll('.main-tabs [role="tab"]'));
+const sectionIds=['itinerary','details','tickets','preparation','ledger'];
+function showMainTab(id,{scroll=false}={}){
+ if(!sectionIds.includes(id))id='itinerary';
+ mainTabs.forEach(tab=>{const active=tab.getAttribute('aria-controls')===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});
+ sectionIds.forEach(key=>{const section=document.getElementById(key);if(section){section.hidden=key!==id;section.setAttribute('role','tabpanel');section.setAttribute('aria-labelledby','nav-'+key);}});
+ if(scroll)requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
+}
+window.showMainTab=showMainTab;
+mainTabs.forEach((tab,index)=>{tab.addEventListener('click',event=>{event.preventDefault();const id=tab.getAttribute('aria-controls');if(location.hash!=='#'+id)history.pushState(null,'','#'+id);showMainTab(id,{scroll:true});});tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%mainTabs.length;if(event.key==='ArrowLeft')next=(index+mainTabs.length-1)%mainTabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=mainTabs.length-1;if(next!==undefined){event.preventDefault();mainTabs[next].focus();mainTabs[next].click();}});});
+window.addEventListener('popstate',()=>showMainTab(location.hash.slice(1),{scroll:true}));
+window.addEventListener('hashchange',()=>{if(sectionIds.includes(location.hash.slice(1)))showMainTab(location.hash.slice(1),{scroll:true});});
+document.querySelector('.primary').addEventListener('click',()=>showMainTab('itinerary'));
+showMainTab(location.hash.slice(1));
 const days = ['六','日','一','二','三'].map((weekday,i)=>({day:i+1,date:`02/${String(i+6).padStart(2,'0')}`,weekday}));
 const tabs = document.querySelector('.tabs');
 const panel = document.querySelector('#day-panel');
